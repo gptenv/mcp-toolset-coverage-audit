@@ -1,0 +1,79 @@
+{
+  "request": {
+    "tasks": [
+      {
+        "id": "find-weather",
+        "requirements": [
+          "forecast",
+          "location"
+        ]
+      },
+      {
+        "id": "issue-refund",
+        "requirements": [
+          "refund",
+          "transaction"
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "name": "weather_forecast",
+        "description": "Get a forecast for a location",
+        "input_fields": [
+          "location",
+          "days"
+        ]
+      },
+      {
+        "name": "refund_preview",
+        "description": "Preview a refund for a transaction",
+        "input_fields": [
+          "transaction_id",
+          "amount"
+        ]
+      },
+      {
+        "name": "weather_now",
+        "description": "Get current weather at a location",
+        "input_fields": [
+          "location"
+        ]
+      }
+    ]
+  },
+  "result": {
+    "task_coverage": [
+      {
+        "task_id": "find-weather",
+        "matched_tools": [
+          "weather_forecast",
+          "weather_now"
+        ],
+        "uncovered_requirements": []
+      },
+      {
+        "task_id": "issue-refund",
+        "matched_tools": [
+          "refund_preview"
+        ],
+        "uncovered_requirements": []
+      }
+    ],
+    "overlapping_tool_pairs": [
+      [
+        "weather_forecast",
+        "weather_now"
+      ]
+    ],
+    "unused_tools": [],
+    "summary": {
+      "task_count": 2,
+      "tool_count": 3,
+      "covered_tasks": 2,
+      "uncovered_requirement_count": 0,
+      "overlapping_pair_count": 1,
+      "unused_tool_count": 0
+    }
+  }
+}
